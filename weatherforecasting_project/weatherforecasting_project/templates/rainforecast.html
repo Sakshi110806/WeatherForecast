@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rain Forecast</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #232526, #414345);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 25px;
+            width: 320px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin: 15px 0;
+        }
+
+        .rain {
+            font-size: 44px;
+            font-weight: bold;
+        }
+
+        .condition {
+            font-size: 18px;
+            margin-top: 6px;
+        }
+
+        .details {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="weather-card">
+    <h2>Chennai</h2>
+
+    <div class="icon">🌧</div>
+
+    <div class="rain">80%</div>
+    <div class="condition">Rain Forecast</div>
+
+    <div class="details">
+        <p>Expected Rainfall: Moderate</p>
+        <p>Wind Speed: 15 km/h</p>
+        <p>Humidity: 88%</p>
+    </div>
+</div>
+
+</body>
+</html>

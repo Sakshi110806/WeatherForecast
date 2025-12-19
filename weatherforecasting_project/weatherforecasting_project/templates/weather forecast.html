@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Forecast</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #74ebd5, #acb6e5);
+            margin: 0;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 60%;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            background: white;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .current {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .temp {
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .forecast {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .day {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            width: 130px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Weather Forecast</h1>
+
+    <input type="text" id="cityInput" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Forecast</button>
+
+    <div class="current">
+        <h2 id="city">City</h2>
+        <div class="temp" id="temp">--°C</div>
+        <div id="condition">---</div>
+        <p id="details">Humidity: -- | Wind: --</p>
+    </div>
+
+    <h2>5-Day Forecast</h2>
+    <div class="forecast" id="forecast"></div>
+</div>
+
+<script>
+    const apiKey = "YOUR_API_KEY_HERE";
+
+    function getWeather() {
+        const city = document.getElementById("cityInput").value;
+        if (city === "") {
+            alert("Enter city name");
+            return;
+        }
+
+        // Current weather
+        fetch(https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey})
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("city").innerText = data.name;
+                document.getElementById("temp").innerText = data.main.temp + "°C";
+                document.getElementById("condition").innerText = data.weather[0].description;
+                document.getElementById("details").innerText =
+                    "Humidity: " + data.main.humidity + "% | Wind: " + data.wind.speed + " km/h";
+            });
+
+        // 5-day forecast
+        fetch(https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${apiKey})
+            .then(res => res.json())
+            .then(data => {
+                const forecastDiv = document.getElementById("forecast");
+                forecastDiv.innerHTML = "";
+
+                for (let i = 0; i < data.list.length; i += 8) {
+                    const day = data.list[i];
+                    const date = new Date(day.dt_txt).toDateString();
+
+                    forecastDiv.innerHTML += `
+                        <div class="day">
+                            <h4>${date}</h4>
+                            <p>${day.main.temp}°C</p>
+                            <p>${day.weather[0].main}</p>
+                        </div>
+                    `;
+                }
+            });
+    }
+</script>
+
+</body>
+</html>

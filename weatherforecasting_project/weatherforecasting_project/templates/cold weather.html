@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cold Weather Forecast</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #1e3c72, #2a5298);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .weather-card h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .icon {
+            font-size: 60px;
+            margin: 15px 0;
+        }
+
+        .temp {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .condition {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .details {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-card">
+    <h2>Shimla</h2>
+    <div class="icon">❄</div>
+    <div class="temp">5°C</div>
+    <div class="condition">Cold Weather</div>
+
+    <div class="details">
+        <p>Humidity: 70%</p>
+        <p>Wind Speed: 12 km/h</p>
+    </div>
+</div>
+
+</body>
+</html>

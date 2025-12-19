@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Location Based Weather Forecast</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #2193b0, #6dd5ed);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 25px;
+            width: 340px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin: 10px 0;
+        }
+
+        .temp {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .condition {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #ffffff;
+            color: #2193b0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="weather-card">
+    <h2 id="location">Detecting location...</h2>
+
+    <div class="icon">📍</div>
+
+    <div class="temp" id="temp">--°C</div>
+    <div class="condition" id="condition">---</div>
+
+    <button onclick="getLocation()">Get My Weather</button>
+</div>
+
+<script>
+    const apiKey = "YOUR_API_KEY_HERE";
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showWeather);
+        } else {
+            alert("Geolocation not supported");
+        }
+    }
+
+    function showWeather(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        const url = https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey};
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("location").innerText = data.name;
+                document.getElementById("temp").innerText = data.main.temp + "°C";
+                document.getElementById("condition").innerText = data.weather[0].description;
+            });
+    }
+</script>
+
+</body>
+</html>
